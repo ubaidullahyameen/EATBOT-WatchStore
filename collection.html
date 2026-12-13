@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EATBOT | Collection</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.card {
+    display: inline-block;
+    width: 250px;
+    margin: 15px;
+    padding: 15px;
+    border: 1px solid #d4af37;
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">EATBOT</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="collection.html">Collection</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">Cart</a>
+</nav>
+</header>
+
+<section class="products">
+<h1>OUR COLLECTION</h1>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49">
+<h2>Classic Watch</h2>
+<p>$150</p>
+<button onclick="addToCart('Classic Watch',150)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d">
+<h2>Luxury Watch</h2>
+<p>$250</p>
+<button onclick="addToCart('Luxury Watch',250)">Add to Cart</button>
+</div>
+</section>
+
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({name: name, price: price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " added to cart!");
+}
+</script>
+
+</body>
+</html>
